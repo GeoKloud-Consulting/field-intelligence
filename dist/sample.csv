@@ -1,0 +1,7 @@
+id,date,area,person,lat,lon,minutes
+S01,2026-12-14,Kano,Demo A,12,8.5,16
+S02,2026-12-14,FCT,Demo B,9.1,7.4,14
+S03,2026-12-15,Kano,Demo A,12.1,8.6,3
+S04,2026-12-15,FCT,Demo B,9.2,7.3,18
+S05,2026-12-16,Kano,Demo A,12.2,8.5,12
+S06,2026-12-16,FCT,Demo B,9.1,7.4,22

@@ -4,11 +4,38 @@
 @media(max-width:1030px){.cards{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.wrap{flex-wrap:wrap;padding-top:14px}nav{order:3;width:100%;overflow:auto;gap:6px}nav button{height:48px;white-space:nowrap}.brand{margin-right:auto}}
 @media(max-width:600px){.stat,.pad{padding:14px}.cards,.pair{gap:10px}.stat p{font-size:12px}.stat strong{font-size:26px}.ico{position:static;width:28px;height:28px;margin-bottom:8px}.title{margin:18px 0}h1{font-size:25px}.title .tag{display:inline-block;margin:6px 0}.map>svg{height:240px}.chart{height:170px}button,select{font-size:13px;padding:9px}.brand svg{width:32px}.brand{gap:6px;font-size:17px}.chart small{font-size:10px}.wrap{gap:6px}.row{gap:8px}.title select{max-width:48%}}
 @media print{nav,button,.controls,dialog,.title .row{display:none!important}body{background:white;print-color-adjust:exact}.pair{display:block}article{break-inside:avoid;margin-bottom:10px}.chart button{display:block!important}.scroll{overflow:visible}td,th{padding:5px;white-space:normal;overflow-wrap:anywhere}.cards{grid-template-columns:repeat(4,1fr)}.stat{padding:8px}.ico{display:none}}
+[hidden]{display:none!important}.feed{padding:14px 18px;margin:0 0 18px;background:#e2f3ef;border:1px solid #cce5df;border-radius:12px}.feed small{display:block}.feed>div{overflow-wrap:anywhere;max-width:100%}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px;margin:16px 0}.options label{margin:0;font-size:13px}#form select{width:100%;max-width:100%;margin-top:4px}#mapping{margin-top:18px}.title p,dialog{overflow-wrap:anywhere}@media print{.feed button{display:none}}
 </style></head><body>
 <header><div class="wrap"><div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#006d65"/><path d="M7 16L21 8 35 16 21 24Z" fill="#84ebc3"/><path d="M8 22L21 30 34 22M8 28L21 36 34 28" fill="none" stroke="white" stroke-width="2.2"/></svg><div>GeoKloud<small>Field Intelligence</small></div></div>
 <nav><button>Overview</button><button>Submissions</button><button>Enumerators</button><button>Quality review</button></nav>
 <button class="primary" id="openImport"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13V2M5 7l5-5 5 5M2 12v5h16v-5"/></svg>Import CSV</button></div></header>
-<main><div class="row title"><div><h1 id="heading"></h1><p id="project"></p></div><div class="row"><select aria-label="Area" id="area"></select><select aria-label="Enumerator" id="person"></select><button id="report">↓ Report</button></div></div><div id="panel"></div>
+<main><div class="row title"><div><h1 id="heading"></h1><p id="project"></p></div><div class="row"><select aria-label="Area" id="area"></select><select aria-label="Enumerator" id="person"></select><button id="report">↓ Report</button></div></div><section class="feed row" aria-label="Data connection">
+<div><strong id="state" role="status">Demo data</strong><small id="syncInfo"></small></div>
+<div class="row"><button hidden id="refresh">Refresh now</button><button hidden id="disconnect">Disconnect</button><button id="connect" class="primary">＋ Connect data source</button></div>
+</section>
+<template id="setup">
+<form id="form">
+<p>Use a public, de-identified dataset. Never publish confidential responses or exact household locations to connect here. Keep private exports local with Import CSV.</p>
+<label>Source<select id="kind">
+<option value="sheet">Google Sheets / linked Google Forms</option>
+<option value="csv">Shared CSV link</option>
+<option value="json">JSON API</option>
+<option value="kobo">KoboToolbox public submissions</option>
+<option value="sample">Try a hosted sample</option>
+</select></label>
+<label id="address">Source link<input type="url" id="endpoint" required autocomplete="off" placeholder="https://…"></label>
+<p id="hint"></p>
+<small>Read-only requests from this tab share your IP with the provider. Use HTTPS links without passwords or tokens. No sign-in or saved connections.</small>
+<div id="mapping"></div>
+<div class="options">
+<label>Refresh<select id="interval"><option value="60">1 minute</option><option value="30">30 seconds</option><option value="300">5 minutes</option><option value="0">Manual</option></select></label>
+<label>Daily target<input id="goal" type="number" min="1" max="5000" required value="50"></label>
+<label>Shorter than (min)<input id="minimum" type="number" min="0" required value="5"></label>
+</div>
+<p role="alert" id="err"></p><button class="primary" id="submit">Check source</button>
+</form>
+</template>
+<div id="panel"></div>
 <footer class="row">GeoKloud Consulting · Field Intelligence <span>Local session · Refresh to clear imported data</span><button class="text" id="reset">Restore demo</button></footer></main>
 <dialog id="modal"><form method="dialog"><div class="row"><h2 id="modalTitle"></h2><button aria-label="Close">×</button></div></form><div id="content"></div></dialog>
 <script>
@@ -41,7 +68,7 @@ function load(data,name,t=50,m=5){
 function go(i){view=i;page=0;zoom=1;render()}
 buttons.forEach((b,i)=>b.onclick=()=>{day='';go(i)})
 for(const key of ['area','person'])$(key).onchange=()=>{day='';go(view)}
-$('reset').onclick=()=>load(demo,'Nigeria household survey')
+$('reset').onclick=()=>{load(demo,'Nigeria household survey');closeFeed()}
 const flagged=r=>r.flags.length>0
 const gps=r=>r.valid&&(+r.lat!==0||+r.lon!==0)
 function render(){
@@ -156,10 +183,206 @@ $('openImport').onclick=()=>{
  $('upload').onsubmit=async e=>{
  e.preventDefault()
  try{const f=$('file').files[0];if(f.size>5000000)throw Error('File exceeds 5 MB.')
- const data=convert(await f.text());load(data,f.name,+$('target').value,+$('threshold').value);$('modal').close()}
+ const data=convert(await f.text());load(data,f.name,+$('target').value,+$('threshold').value);closeFeed();$('modal').close()}
  catch(err){$('err').textContent=err.message}
  }
 }
 $('report').onclick=()=>show('Field report','<p>'+esc(title)+' · '+rows.length+' selected records · '+rows.filter(flagged).length+' flagged.</p><p>Print the current view or export the selected records, including coordinates and quality flags. Check sensitive fields before sharing.</p><div class="row"><button onclick="csv()">Download CSV</button><button class="primary" onclick="$(\'modal\').close();window.print()">Print / Save PDF</button></div>')
+const hints={
+ sheet:'Paste the share link for a public sheet, including its tab (gid), or a published CSV link. For SurveyCTO, use a sanitised reporting sheet.',
+ csv:'Use a direct, browser-readable CSV file with a header row. Maximum 5 MB and 5,000 rows.',
+ json:'Provide a CORS-enabled endpoint returning a complete array of records or an object with results, data or submissions.',
+ kobo:'Use a public Kobo form link or the /api/v2/assets/…/data/ endpoint. Private forms require a separate secure connector.',
+ sample:'Test refresh and column mapping with a fixed synthetic CSV hosted alongside this demo. The sample does not generate new interviews.'
+}
+function sourceURL(kind,input){
+ if(kind==='sample')return new URL('sample.csv',location.href).href
+ const url=new URL(input.trim())
+ if(url.protocol!=='https:'||url.username||url.password||[...url.searchParams.keys()].some(k=>/key|token|password|secret|auth|signature|^sig$/i.test(k)))throw Error('Enter an HTTPS URL without credentials.')
+ if(kind==='sheet'){
+ const m=url.pathname.match(/^\/spreadsheets\/d\/(e\/)?([\w-]+)(?:\/|$)/)
+ if(url.host!=='docs.google.com'||!m)throw Error('Paste a Google Sheets URL.')
+ const tab=url.searchParams.get('gid')||new URLSearchParams(url.hash.slice(1)).get('gid')||'0'
+ if(!/^\d+$/.test(tab))throw Error('Invalid sheet tab ID.')
+ const root=url.origin+'/spreadsheets/d/'+m[2]
+ return m[1]?url.origin+'/spreadsheets/d/e/'+m[2]+'/pub?output=csv&single=true&gid='+tab:root+'/gviz/tq?tqx=out:csv&headers=1&gid='+tab
+ }
+ if(kind==='kobo'){
+ const m=url.pathname.match(/^\/(?:#?forms|api\/v2\/assets)\/([\w-]+)/)||url.hash.match(/^#\/forms\/([\w-]+)/)
+ if(!m||!url.hostname.endsWith('.kobotoolbox.org'))throw Error('Use your KoboToolbox server form link or public data endpoint.')
+ return url.origin+'/api/v2/assets/'+m[1]+'/data/?format=json&limit=500'
+ }
+ url.hash=''
+ return url.href
+}
+async function readFeed(config,signal){
+ let url=config.url,bytes=0,records=[],seen=new Set(),total
+ while(url){
+ if(seen.has(url)||seen.size>=20)throw Error('Too many pages or a repeated page. Use a smaller feed.')
+ seen.add(url)
+ const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal,headers:{Accept:['json','kobo'].includes(config.kind)?'application/json':'text/csv,*/*'}})
+ if(!response.ok)throw Error('Source returned HTTP '+response.status+'. Check sharing and rate limits.')
+ const reader=response.body.getReader(),decoder=new TextDecoder()
+ let text=''
+ while(true){
+ const {done,value}=await reader.read()
+ if(done)break
+ bytes+=value.byteLength
+ if(bytes>5000000){await reader.cancel();throw Error('Feed exceeds 5 MB.')}
+ text+=decoder.decode(value,{stream:true})
+ }
+ text+=decoder.decode()
+ if(/^\s*</.test(text))throw Error('Received a web page. Use a readable data link.')
+ if(!['json','kobo'].includes(config.kind)){
+ const [keys,...lines]=parse(text)
+ if(keys.some(k=>!k)||new Set(keys).size!==keys.length)throw Error('Give every column a unique heading.')
+ return lines.map(line=>Object.fromEntries(keys.map((key,i)=>[key,line[i]])))
+ }
+ const body=JSON.parse(text)
+ const list=Array.isArray(body)?body:body.results??body.data??body.submissions
+ if(!Array.isArray(list)||list.some(r=>!r||typeof r!=='object'||Array.isArray(r)))throw Error('Expected JSON records.')
+ if(body.count!=null)total??=Number(body.count)
+ records.push(...list)
+ if(records.length>5000)throw Error('Feed exceeds 5,000 records.')
+ url=''
+ if(body.next){
+ const next=new URL(body.next,config.url),base=new URL(config.url)
+ if(next.origin!==base.origin||next.pathname!==base.pathname||next.username||next.password)throw Error('Pagination changed the source. Supply one complete feed.')
+ url=next.href
+ }
+ }
+ if(!records.length||total!==undefined&&total!==records.length)throw Error('Empty or incomplete feed. Check pagination.')
+ return records.map(r=>{
+ const copy={...r}
+ if(Array.isArray(r._geolocation)){
+ copy['GPS latitude']=r._geolocation[0];copy['GPS longitude']=r._geolocation[1]
+ }
+ return copy
+ })
+}
+const labels=['Submission ID','Interview date','Area','Enumerator','Latitude','Longitude','Duration']
+const aliases=[/^(uuid|key|id|instanceid|submissionid)$/,/^(date|start|submissiontime|submissiondate|starttime)$/,/^(state|district|area|region|lga)$/,/^(person|enumerator|enumeratorname|submittedby|username)$/,/lat(itude)?$/,/(lon|lng|longitude)$/, /^(minutes|durationminutes|duration|durationsec|durationseconds)$/]
+function mapData(data,config){
+ const {keys,seconds}=config
+ if(new Set(keys).size!==7||keys.some(k=>!k||!data.some(r=>Object.hasOwn(r,k))))throw Error('Select seven different fields. Reconnect if headings changed.')
+ const converted=data.map((r,i)=>{
+ const values=keys.map(k=>{
+ const v=Object.hasOwn(r,k)?r[k]:null
+ if(v!==null&&typeof v==='object')throw Error('Choose simple text or numeric fields.')
+ return String(v??'').trim()
+ })
+ const obj=Object.fromEntries(fields.map((k,j)=>[k,values[j]]))
+ obj.date=obj.date.slice(0,10)
+ if(obj.date&&(!/^\d{4}-\d\d-\d\d$/.test(obj.date)||isNaN(Date.parse(obj.date))||new Date(obj.date).toISOString().slice(0,10)!==obj.date))throw Error('Use YYYY-MM-DD dates. Check record '+(i+1)+'.')
+ if(seconds&&obj.minutes)obj.minutes=String(+obj.minutes/60)
+ return obj
+ })
+ return converted
+}
+let connection=null,pending=null,timer,checked=null,lastSync='',busy=false
+function cancel(){
+ clearTimeout(timer)
+ pending?.abort()
+ pending=null;busy=false
+ $('refresh').disabled=false
+}
+function closeFeed(){
+ cancel();connection=null;lastSync=''
+ $('refresh').hidden=$('disconnect').hidden=true
+ $('state').textContent=isDemo?'Demo mode':'Local CSV'
+ $('syncInfo').textContent='No automatic updates'
+}
+async function request(config){
+ const controller=new AbortController()
+ pending=controller
+ const timeout=setTimeout(()=>controller.abort(),25000)
+ try{
+ const data=await readFeed(config,controller.signal)
+ if(pending===controller)return data
+ }catch(e){
+ if(pending===controller)throw Error(e.name==='AbortError'?'Request timed out.':e instanceof TypeError?'Source unavailable. Check the network, public sharing and CORS.':e instanceof SyntaxError?'Invalid JSON.':e.message)
+ }finally{clearTimeout(timeout);if(pending===controller)pending=null}
+}
+function schedule(){
+ clearTimeout(timer)
+ if(connection?.interval&&!document.hidden&&!$('modal').open)timer=setTimeout(sync,connection.interval*1000)
+}
+function status(message){
+ $('state').textContent=message
+ $('syncInfo').textContent='Last success '+lastSync+' · '+(connection.interval?'Every '+connection.interval+'s while visible':'Manual refresh')
+}
+function apply(data,c,first){
+ const mapped=mapData(data,c)
+ const prev=[$('area').value,$('person').value,view,day,page]
+ if(!first&&['area','person'].some((k,i)=>prev[i]&&!mapped.some(r=>r[k]===prev[i])))throw Error('Selected group missing. Clear filters and refresh.')
+ load(mapped,c.name,c.goal,c.minimum)
+ if(!first){
+ $('area').value=prev[0];$('person').value=prev[1];day=prev[3];go(prev[2]);page=Math.min(prev[4],Math.max(0,Math.ceil(rows.length/25)-1));render()
+ }
+ connection=c
+ lastSync=new Date().toLocaleTimeString()
+ $('refresh').hidden=$('disconnect').hidden=false
+ status(c.kind==='sample'?'Hosted sample · '+mapped.length+' records':'Connected · '+mapped.length+' records')
+}
+async function sync(){
+ if(!connection||busy)return
+ clearTimeout(timer);busy=true;$('refresh').disabled=true
+ const c=connection
+ status('Refreshing…')
+ try{
+ const data=await request(c)
+ if(data&&connection===c)apply(data,c,false)
+ }catch(e){if(connection===c)status('Showing previous data · '+e.message)}
+ finally{if(c===connection){busy=false;$('refresh').disabled=false;schedule()}}
+}
+$('refresh').onclick=sync
+$('disconnect').onclick=()=>$('reset').click()
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)clearTimeout(timer)
+ else if(connection?.interval&&!$('modal').open)sync()
+})
+$('modal').addEventListener('close',()=>{
+ if($('form')){cancel();checked=null;if(connection&&$('state').textContent.includes('paused'))status('Connected · '+all.length+' records');$('content').replaceChildren()}
+ schedule()
+})
+$('connect').onclick=()=>{
+ cancel();checked=null
+ if(connection)status('Refresh paused for setup')
+ show('Connect data source',$('setup').innerHTML)
+ const clear=()=>{
+ cancel();checked=null;$('mapping').replaceChildren();$('submit').disabled=false;$('submit').textContent='Check source';$('err').textContent=''
+ const kind=$('kind').value
+ $('hint').textContent=hints[kind]
+ $('address').hidden=$('endpoint').disabled=kind==='sample'
+ }
+ $('kind').onchange=$('endpoint').oninput=clear;clear()
+ $('form').onsubmit=async e=>{
+ e.preventDefault()
+ const submit=$('submit');submit.disabled=true;$('err').textContent=''
+ try{
+ const kind=$('kind').value
+ if(!checked){
+ const url=sourceURL(kind,$('endpoint').value)
+ submit.textContent='Reading…'
+ const data=await request({kind,url})
+ if(!data)return
+ const headers=[...new Set(data.flatMap(Object.keys))]
+ if(headers.length>500)throw Error('Use a feed with at most 500 fields.')
+ const options=headers.map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>').join('')
+ $('mapping').innerHTML='<h2>'+data.length+' records · Match fields</h2><div class="options">'+labels.map((l,i)=>'<label>'+l+'<select required id="key'+i+'"><option value="">Choose…</option>'+options+'</select></label>').join('')+'<label>Duration unit<select id="units"><option>Minutes</option><option>Seconds</option></select></label></div>'
+ aliases.forEach((re,i)=>$('key'+i).value=headers.find(k=>re.test(k.toLowerCase().replace(/[^a-z0-9]/g,'')))||'')
+ $('units').value=/^duration(sec|seconds)?$/i.test($('key6').value)?'Seconds':'Minutes'
+ checked={kind,url,data}
+ $('mapping').scrollIntoView({block:'nearest'})
+ }else{
+ const {kind,url,data}=checked
+ apply(data,{kind,url,name:kind==='sample'?'Synthetic field sample':new URL(url).hostname,keys:fields.map((k,i)=>$('key'+i).value),seconds:$('units').value==='Seconds',goal:+$('goal').value,minimum:+$('minimum').value,interval:+$('interval').value},true)
+ $('modal').close()
+ }
+ }catch(e){$('err').textContent=e.message}
+ finally{submit.disabled=false;submit.textContent=checked?'Connect and replace current data':'Check source'}
+ }
+}
+
 $('reset').click()
 </script></body></html>
