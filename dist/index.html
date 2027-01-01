@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoKloud Field Intelligence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132c39;background:#f4f7f8;font:14px/1.5 system-ui,sans-serif;--green:#00786e;--line:#dde6e8;--muted:#57707c}header,article,dialog{background:white;border:1px solid var(--line)}.wrap,main{width:min(92%,1320px);margin:auto}.row,.wrap,nav,button,.brand{display:flex;align-items:center;gap:12px}.row,.wrap{justify-content:space-between;flex-wrap:wrap}.wrap{min-height:76px}.brand{font-size:19px;font-weight:760;letter-spacing:-.7px;line-height:1.15}.brand small{display:block;font-size:12px;letter-spacing:0;font-weight:550;margin-top:3px}small,p{color:var(--muted)}small{font-size:12px}button,select,input{font:inherit;background:white;border:1px solid #cddbdd;border-radius:8px;padding:10px 14px;color:inherit;max-width:100%}button,select{cursor:pointer}button{justify-content:center;font-weight:600;gap:8px}button:hover,select:hover{background:#eef8f6;border-color:#87bdb7}.primary,.primary:hover{color:white;background:var(--green);border-color:var(--green)}nav button,.text{background:none;border:0;color:var(--muted);padding:10px}nav button{height:76px;border-radius:0;border-bottom:3px solid transparent}nav .active{border-color:var(--green);color:var(--green)}.text{color:var(--green)}h1,h2,p{margin:0}h1{letter-spacing:-1px;font-size:30px;margin-bottom:4px}h2{font-size:17px;letter-spacing:-.4px}.title{margin:30px 0 23px}.tag{background:#e2f5ef;color:#006956;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600}.warn{color:#924707;background:#fff1da}.title .tag{margin-left:8px}.cards,.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:18px}article{min-width:0;overflow:hidden;border-radius:14px;box-shadow:0 2px 3px #112f4204}.pad,.stat{padding:19px 22px}.stat{position:relative}.stat strong{display:block;font-size:32px;letter-spacing:-1px;margin:6px 0}.stat p{font-weight:550}.ico{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;position:absolute;top:17px;right:18px;background:var(--bg);color:var(--color)}.pair{grid-template-columns:1.22fr 1fr}.map{background:#d1e8ef;position:relative;overflow:hidden}.map>svg{display:block;width:100%;height:310px}.controls{position:absolute;right:12px;top:12px}.controls button{width:34px;height:34px;border-radius:5px;margin-bottom:3px;font-size:18px}.dot{cursor:pointer}.dot:hover circle,.dot:focus circle{stroke:#173f54;stroke-width:3}.source{position:absolute;bottom:4px;right:6px;background:#ffffffd9;font-size:10px;padding:2px 6px}.chart{height:226px;display:flex;align-items:end;gap:3%;position:relative;background:repeating-linear-gradient(to top,#e5edef 0px,#e5edef 1px,transparent 1px,transparent 25%);margin:20px 0 40px}.chart button{position:relative;padding:0;flex:1;min-width:0;height:var(--h);background:#1b9b8c;border:0;border-radius:5px 5px 0 0}.chart button:hover{background:#00645e}.chart span,.chart small{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}.chart span{z-index:1;background:white;padding:0 2px;top:-24px;font-size:12px}.chart small{top:calc(100% + 8px);font-weight:400;font-size:11px}.line{position:absolute;width:100%;z-index:0;bottom:var(--h);border-bottom:2px dashed #e79c39;pointer-events:none}.dash{display:inline-block;width:20px;border-bottom:2px dashed #e79c39;vertical-align:middle}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{padding:13px 22px;border-top:1px solid var(--line)}th{font-size:12px;background:#f8fafb;color:var(--muted);font-weight:600}td button{padding:4px 9px;font-size:13px}progress{accent-color:var(--green);height:10px;width:100px;margin-right:10px}footer{margin:24px 0 40px;color:var(--muted);font-size:12px}dialog{width:min(92%,520px);border-radius:16px;padding:25px;color:inherit}dialog::backdrop{background:#071c2b77}dialog p,label{display:block;margin:14px 0}input{width:100%;margin-top:4px}select{min-width:0;max-width:210px}#err{color:#ae3414}#records{margin-top:18px}summary{cursor:pointer}button:focus-visible{outline:3px solid #399acd}
+@media(max-width:1030px){.cards{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.wrap{flex-wrap:wrap;padding-top:14px}nav{order:3;width:100%;overflow:auto;gap:6px}nav button{height:48px;white-space:nowrap}.brand{margin-right:auto}}
+@media(max-width:600px){.stat,.pad{padding:14px}.cards,.pair{gap:10px}.stat p{font-size:12px}.stat strong{font-size:26px}.ico{position:static;width:28px;height:28px;margin-bottom:8px}.title{margin:18px 0}h1{font-size:25px}.title .tag{display:inline-block;margin:6px 0}.map>svg{height:240px}.chart{height:170px}button,select{font-size:13px;padding:9px}.brand svg{width:32px}.brand{gap:6px;font-size:17px}.chart small{font-size:10px}.wrap{gap:6px}.row{gap:8px}.title select{max-width:48%}}
+@media print{nav,button,.controls,dialog,.title .row{display:none!important}body{background:white;print-color-adjust:exact}.pair{display:block}article{break-inside:avoid;margin-bottom:10px}.chart button{display:block!important}.scroll{overflow:visible}td,th{padding:5px;white-space:normal;overflow-wrap:anywhere}.cards{grid-template-columns:repeat(4,1fr)}.stat{padding:8px}.ico{display:none}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#006d65"/><path d="M7 16L21 8 35 16 21 24Z" fill="#84ebc3"/><path d="M8 22L21 30 34 22M8 28L21 36 34 28" fill="none" stroke="white" stroke-width="2.2"/></svg><div>GeoKloud<small>Field Intelligence</small></div></div>
+<nav><button>Overview</button><button>Submissions</button><button>Enumerators</button><button>Quality review</button></nav>
+<button class="primary" id="openImport"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13V2M5 7l5-5 5 5M2 12v5h16v-5"/></svg>Import CSV</button></div></header>
+<main><div class="row title"><div><h1 id="heading"></h1><p id="project"></p></div><div class="row"><select aria-label="Area" id="area"></select><select aria-label="Enumerator" id="person"></select><button id="report">↓ Report</button></div></div><div id="panel"></div>
+<footer class="row">GeoKloud Consulting · Field Intelligence <span>Local session · Refresh to clear imported data</span><button class="text" id="reset">Restore demo</button></footer></main>
+<dialog id="modal"><form method="dialog"><div class="row"><h2 id="modalTitle"></h2><button aria-label="Close">×</button></div></form><div id="content"></div></dialog>
+<script>
+const boundaries=
+["ɱ՘ɛոɯ֘ɨ֧ɭ֯ɬפʉ׻ʙؔʜةʲث˓ؙˢ؟˝؊ˣ׾ˣטːזˍאˎ֩˅ևˍւ˨֑̂֍̭̐֔֊͇֋͏օ͌շ͚զ͛՗̤Ո̟՛̑ծ˞գ˜՜ˣ՘˹Տ˼Մ˷Ծ˽ԳˣԫˢԖ˩ԉˤԁ˒ӼˏӲˆӴˈԃ˂ԋ˂Ԗ˕ԩ˘ՂʼՏʑՍɱ՘", "ɸԑʀԩɵԹɳՙʑՍʼՏ˘Ղ˕ԩ˂Ԗ˂ԋˈԃˆӴˏӲ˒Ӽˤԁ˩ԉˢԖˣԫ˽Գ˷Ծ˼Մ˹Տˣ՘˜՜˞գ̑ծ̟՛̤Ո̴Չ͘ՙͨԾͣԹ͡ԘͩԌ΃ԡΑԝΠԡΥԨάԦέԜθԘζԍσԂαӳνӪϘӦϚӒϒӎϞҿϒҮϖҢϛҢόҎθқΣҙΤяΫщΝе·ыͽѤʹѪ̈́Ѫ̪ѽ̉҅̃ҏ˵Ҙ˝ғ˚ҟˎҤˍҮʽүʺӊʑӴɮӵɥԅɭԔɸԑ", "ɟәɮӵʏӶʺӊʽүˍҮˎҤ˚ҟ˝ғ˵Ҙ̃ҏ̪̉҅ѽ̓ѫͮѩͣшͅщ̨ѕ̗р̪Ч̛Ц̗Н˾РˮШˈУʴпʤѥʤѱʱѿʯ҃ʨҀʕ҆ʃҖɹҒɲ҃ɄѫȺѭȒѕȕҊȴҎȻҡȹҲɅӃɍӅɍӔɟә", "ȖϦȋЕȞЛȣІȬЏȩϺȾϟɉϝɕϭɞϤɭϧɺϊɳρʟϋʢςʮυʴκˇνˆήʶΟʳΖˀΑˉΗˋ·ʿ΁ˉͺʲͽʲ΃ʟΈʥΒʙΎʕΔʙΛʓΝəΝɔΘɈΞȽΌȏ·ȖΞȐκȖπȒφȒϥȖϦ", "ȋЕȑгȎъȘњɲ҃ɾҕʇҔʕ҆ʨҀʯ҃ʱѿʤѱʤѥˈНʸБʪЛʟЏʙБʓϻʟϫʘχɳρɺϊɭϧɞϤɕϭɉϝȾϟȩϺȬЏȣІȞЛȋЕ", "Ȏͽȏ·ȽΌɈΞɔΘəΝʙΛʖΑʥΒʟΈʳ΀ɖ΁ɓ΅ɢ΅ɥ΋ʂΔɹΖɡ΍ɜΔɔΏɒ΀Ȏͽ", "ّٚپ؜ڋוکגڻׂڮ֓ڶ֋ڵտډդٶը١ՏٟՆؾՅسԗاԕؕԡ؄Ԡ׮ԌחԆֻӬ֫Ӭ֑Ԃ֌ԏ֓ԛ֒ԣ֛Ԫ֝ԾׁՑׄըחւג֍׈֎׏֢׏םס׳ה؉ח؜ס؛רج؁ع؇ق؄مثًصّٛٚ", "ٟՆيԦؿӷثӭةӛخӔبҺ؆Ҫ؊Ҟ׽ѬרѝוѝטђׇчׄОֲЄֲ϶֦ϩ֜Ѝ֍КրБմЦ֢љ֭Ѽ֟ґ֙ҥ֊Үցҿ֩Ӓ֫ӬֻӬחԆ׮Ԍ؄ԠؕԡاԕسԗؾՅٟՆ", "֦ϩ֖ϖ֣τքΰցΙնΑծ΄՗΃Ր΢ՃΦԻηԦπԢωԚίӽΰӶνӛΧӓΧӉ΍ӄΌӋξӛϑӠϩӜϴҽАҏЏҩЦҢиҦрһмӂуӖхӿѫԦѸԩҏԠҶՅӀցҿ֊Ү֙ҥ֟ґ֭Ѽ֢љմЦրБ֍К֜Ѝ֦ϩ", "ӄΌҵ΂ҤΘқΝ҃ΚҀΧѦαњΣщΣнΜжΧРΞЙΌВΐЏήϼήϭσϻνϽφЋύДϦЊϩϿУЬЗъЊхЧјЭ҂ЦҕЗґЍҮВҽАӈЈӠϩӛϑӋξӄΌ", "ҵ΂҂͎ѵ͇Ѳ̺Ѻ̰Ѱ̄ѕ˗щ˛ъ˥фˠв˳л˧о˞йˡЧ˸Ц̉И̎Г̕М̛Д̹Н͗Ъ͓й͚цͰцͽь΀нΜщΣњΣџίѬαҀΧ҃ΚқΝҤΘҵ΂", "̨٬ͦٔͯ٘ͽٓΣإΗ؝͵ؤͲؚؖ͜͞׽̾׸̫ץ̭׏̨׊˻׋˶֐˨֑ˈփˍאːזˣטˣ׾˝؊ˢ؟˓ؙʲثʜةʝكʩم˃ٙ˦١̙̋ٞ٪̨٬", "Σإγؕςؔτנόֿχִϓ֦σ֚γ֙βյΣեΞՕ·Ս͸ՏͨԾ͛՗͚զ͌շ͏օ͋֊̭֊̛֔̂֍˶֐˷ֿ˻׋̨׊̭׏̫ץ̾׸͜׽ؖ͞Ͳؚ͵ؤΗ؝Σإ", "Եغոظ֡حֶؠח؜ה؉ס׳׏ם׏֢׈֎ג֍חւׄըׁՑ֣Մ֖ԤևԤֆՈկբ՛խՍթՆծՉֆԽ֣ԲטԥעԞ׽Ԃ؁Ӹؒӑ׿Ӆ؃ӡأӴحԵغ", "ЎطЫزщ؛ѕؚѤ،҂؃ѭ״ќ׸і؃Ю؁ЬײмשгרЩזА׋Џ֧Е֍ЄքЁջЊհϾէϫձϟեϔզϔ՜ϋ՘λաοլΰձγ֙σ֚ϓ֦χִόֿτנςؔϐؠϣ؟Ўط", "҂؄ӑ׿ӸؒԂ؁Ԟ׽ԥעԘךԅךӷֱӊ֡Ӄ֕Ӕ֓ӗֆӓռӚպӨզԏ՞ӾՑӽՇӝՊӜ՜ӕզӂդҹժҚծҧքқ֑ґ֔Ҙ֧Җֳ҈ֱֶ҇Ѿֶѿ׆ѯ׎Ѥצяרфכй׮ЬײЮ؁і؃ќ׸ѭ״҂؄", "˴͉˛ͦˁ͸ˉͺʿ΁ˋ·ˋΔʶΒʶΟˆήˈλ˕ϊ˧φ˪Ϟ˳ϥ̕Ϧ̟Ϙ̪ϡ̲Ϻ̼Є͐Ј͛ϵ͑ϭ͓Ϛ̓ο̻Σ̪Π̦ί̊ί˼Μ̀΋˲ʹ̀ͥ˴͉", "̴̶̢̡̨̧̡̦̙̗̘̮̩̤̪̦̤̝̞̠̟̜̦̮̰̱̖̼̲̮̳́̂̇̄̈̊̐̆́̚̕˾̓̃͂̑͏˸́˴͉̀ͥ̋̍͜͏̶͚̩͖͎͍͚͕͌̿̀ͮͥ̕͜͢͟͹ͬ͵ΜΎΤͤΞ͠Ώ̦·̠Ί̙͹̖͵̎ͭ̍ͭ̆͝˾̷͓̄˷̢́", "ΠˋΞʺΙ˃ΜʱΕʲΒ˃Αʱͳʭ͹ʼͲʸͰ˂ͮʭ͢ʬͣʵ͞ʺ͞ʮ͘ʰ͗ʺ͓ʲ̭˔̛̺̂˷͓̄͝˾ͭ̆ͭ̍͵̎͹̖Γ̚Ζ̕Ή̈Ϳˢ΅˘Α˛Η˗Πˋ", "ϱ˖ϮˉϘˌϝ˅Ϙ˂σ˜ώ˄χʽτ˂πʼμˊπːθ˙λˍβ˓εˉκˊξʷΰʷΧˢΠˣίʴΠʳ΢ˍΑ˛΅˘ͿˢΉ̈Ζ̕·̠Ώ̦Ε̼Λ̹Η̤Σ̠Ρ̑ί̇ϕ̇ώ˧ϧ˦ϱ˖", "о˞фˏнˇЂ˂ϲˆϳ˗Ϫ˲ϰ˹ϱ̓Ͻ̕ϼ̧Ѓ̨Ж̘И̎Х̋Ъ˳о˞", "Д̹К̘Ѓ̨ϼ̧Ͻ̕ϱ̓ϰ˹Ϫ˲Ϯˢώ˧ό˯ϗ˿ϕ̇Ϥ̪ϣ͈ϕ͑Ϛ͗ϫ͚ϱ͕ϱ͉Ѕ͆Д̹", "нΜь΀цͽцͰй͚Ъ͓Н͗Д̹Ѕ͆ϱ͉ϱ͕Ё͒Ѕ͢ЂΕЏΗЙΌРΞжΧнΜ", "Ε̼ΤͤΜΎΧΑγΦγΠφΛξ΄χͿωͰώͯϔ͟Ϡ͚ϕ͑λ͏β̀Λ̹Ε̼", "ΜΎͬ͵͟͹̶͕͎̩͖͚ͥͮ̈́͐̾͋͌̍̕͢͟͜ͅ͏̋͜˲ʹ̀΋˼Μ̈ή̦ί̪Π̻Σ̓ο͓Ϛ͑ϭ͛ϵͣϱͥϧͲϪͻϢ΃Ϣ΋ϕΗϘΞϒΙάΜΎ", "ՌҿԠҶӛӘӕӔӚӈӎҽҶҺҢҾҔӍҘәҖӨҀӪѾԅѦԒѲԪѩԾѪՎҎխҹժӂդӕզӜ՜ӝՊӣՇӺՅӾՑԌ՘ԏ՞ӨզӚպӓռӗֆӔ֓Ӄ֕ӊ֡ӷֱԅךԘךԥעԳהԽ֣ՉֆՆծՍթԫՐԞԯԩԫԭԜԺԕԼӻ԰ӲՉӝՔӁՌҿ", "ԠҶԩҏԦѸӿѫӰљӏуӂуҭё҇яѿѓѸѩҋ҃ѳ҆ѢҘѤҤјҴѢӹѯԊѺԉҀӿҀӪҖӨҘәҔӍҢҾҶҺӎҽӚӈӕӔӛӘԠҶ", "ӂуһмҦрҢиҩЦҕЗ҂ЦыЬуРъЊНМϼУϙУζГμаζпκщϖяϨњϴҀ϶қϽҤЎҝЛҧЦҚЪ҅кғє҄ѢҘѳ҆҇҇҉ѽѸѩѿѓҎэҭёӂу", "ՓҿՉӝ԰ӲԼӻԺԕԭԜԩԫԞԯԫՐՍթ՛խկբֆՈֆԧ֒ԣ֓ԛ֌Ԋ֫Ӭ֪ӗ֊ӁՓҿ", "ϭσϸαЀάЊΰВΥЏΗЂΕЅ͢Ͽ͑ϫ͚ϗ͜ώͯωͰχͿν·φΛγΠιέξΦϛρϥχϭσ", "ϿУЊϩДϦЋύϽφϹνϪφϛρξΦεΫΧΑΜΎΙάΞϒΗϘ΋ϕ΃ϢͻϢͲϪͥϧͣϱ͕ϼ͐Ј̲Б̷С̨Р̩Э̗р̨ѕ̻ы͡цͩѤʹѪͽѤ·ыΝеΫщκщζпμаζГϙУϿУ", "ʢςʟϋʘχʟϫʓϻʙБʟЏʪЛʸБˇЛˈУ˪Ш˺У˭А˫ϻ˳ϡ˪Ϟ˧φ˕ϊˈλʴκʮυʢς", "Λ̤Η̦Λ̹β̀λ͏ϕ͑ϣ͈Ϥ̪ϕ̇ί̇Π̓Σ̠Λ̤", "̪Ч̨Р̷С̲БͅЈ̲Ϻ̪ϡ̟Ϙ̕Ϧ˳ϥ˫ϻ˭А˺У̑Н̛Ц̪Ч", "ѪԟѦԒѯԊѢӹџӎјӃјҴѤҞљ҉ѐ҄чҐкғЪ҅ЦҚЛҧЎҝϲҧϭҡϖҢϓұϞҿϒӎϚӒϘӦνӪαӳσԆζԍθԘέԜάԦΥԨΠԡΑԝ΃ԡͭԍ͡ԘͤԻ͸Տ·ՍΝՔΣեΰձοլλաϏ՗ϔ՜ϔզϟեϫձϾէЪվЭծь՟іՔјԳѐԫѪԟ", "Қծ҇ժѶՖѭՔѩԾѲԪѪԟіԧѐԫјԳіՔь՟ЭծЮռМչБձЃնЄքЕ֍Џ֧А׋ЩזгרмשфכяרѤצѯ׎ѿ׆Ѿֶֶ҇҈ֱҖֳҘ֧ґ֔қ֑ҧքҚծ", "κщΧщΤяΣҙθқόҎϛҢϭҡϲҧϻңϨњϖяκщ"];
+const $=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const sites=[['Kano',12,8.52],['Kaduna',10.52,7.44],['FCT',9.07,7.4],['Lagos',6.54,3.38],['Enugu',6.46,7.5],['Rivers',4.82,7],['Borno',11.83,13.15],['Oyo',7.38,3.9],['Adamawa',9.2,12.48],['Sokoto',13.06,5.24]]
+const staff=['Amina Yusuf','Chidi Nwosu','Hauwa Bello','Tunde Adeyemi','Grace Okafor','Daniel John','Mary James','Peter Audu']
+const demo=[38,46,43,55,48,59,51].flatMap((n,d)=>Array.from({length:n},(_,j)=>{
+ const [area,y,x]=sites[(j+d)%10],k=d*70+j+1
+ return {id:'FI-'+(1000+k),date:'2026-12-'+(14+d),area,person:staff[(j*3+d+Math.floor(j/7))%8],lat:k%89?(y+.17*Math.sin(k)).toFixed(5):'',lon:(x+.19*Math.cos(k)).toFixed(5),minutes:k%24?10+k%19:3}
+}))
+let all,view,rows,target,threshold,title,isDemo,zoom=1,day='',page=0
+const buttons=[...document.querySelectorAll('nav button')]
+const unique=(data,key)=>[...new Set(data.map(r=>r[key]))].sort()
+function analyse(data){
+ const ids=new Map,points=new Map
+ for(const r of data){
+ r.valid=r.lat!==''&&r.lon!==''&&Math.abs(+r.lat)<=90&&Math.abs(+r.lon)<=180
+ r.point=r.valid?(+r.lat).toFixed(5)+','+(+r.lon).toFixed(5):''
+ for(const [map,k] of [[ids,r.id],[points,r.point]])if(k)map.set(k,(map.get(k)||0)+1)
+ }
+ return data.map(r=>({...r,flags:[!r.id&&'Missing ID',ids.get(r.id)>1&&'Repeated ID',!r.person&&'Missing enumerator',!r.area&&'Missing area',!r.date&&'Missing date',!r.valid?'Check GPS':(!+r.lat&&!+r.lon?'Zero coordinates':points.get(r.point)>1&&'Shared GPS'),r.minutes===''||!Number.isFinite(+r.minutes)||+r.minutes<0?'Missing or invalid duration':+r.minutes<threshold&&'Short interview'].filter(Boolean)}))
+}
+function load(data,name,t=50,m=5){
+ target=t;threshold=m;title=name;isDemo=data===demo;all=analyse(data)
+ for(const key of ['area','person'])$(key).innerHTML='<option value="">All '+(key==='person'?'enumerators':'areas')+'</option>'+unique(all,key).filter(Boolean).map(v=>'<option>'+esc(v)+'</option>').join('')
+ day='';go(0)
+}
+function go(i){view=i;page=0;zoom=1;render()}
+buttons.forEach((b,i)=>b.onclick=()=>{day='';go(i)})
+for(const key of ['area','person'])$(key).onchange=()=>{day='';go(view)}
+$('reset').onclick=()=>load(demo,'Nigeria household survey')
+const flagged=r=>r.flags.length>0
+const gps=r=>r.valid&&(+r.lat!==0||+r.lon!==0)
+function render(){
+ buttons.forEach((b,i)=>b.classList.toggle('active',i===view))
+ $('heading').textContent=view?buttons[view].textContent:'Field overview'
+ $('project').innerHTML=esc(title)+(isDemo?' <span class="tag">Demo data</span>':'')+(day?' <button class="text" onclick="day=\'\';go(view)">'+esc(day)+' ×</button>':'')
+ rows=all.filter(r=>(!day||r.date===day)&&['area','person'].every(k=>!$(k).value||$(k).value===r[k]))
+ if(view===3)rows=rows.filter(flagged)
+ const count=rows.length,flags=rows.filter(flagged).length,people=unique(rows,'person').filter(Boolean),locations=rows.filter(gps).length
+ const icons=['M5 4h14v17H5zM9 9h6M9 13h6M9 17h4','M12 22S4 14 4 9a8 8 0 1116 0c0 5-8 13-8 13M15 9a3 3 0 11-6 0 3 3 0 016 0','M15 7a4 4 0 11-8 0 4 4 0 018 0M3 21a8 7 0 0116 0M18 4q6 4 0 8M20 15l3 5','M12 3L2 21h20zM12 10v4M12 17v1']
+ const cards=[['Submissions',count,unique(rows,'date').filter(Boolean).length+' survey days','#00786e','#def5ef'],['GPS coverage',count?Math.round(locations/count*100)+'%':'—',locations+' mapped records','#2368b6','#e6f1ff'],['Enumerators',people.length,unique(rows,'area').filter(Boolean).length+' areas covered','#7551b8','#f1eaff'],['Needs review',flags,(count-flags)+' without flags','#ad5e0a','#fff1d8']]
+ let html='<div class="cards">'+cards.map(([label,n,sub,c,b],i)=>'<article class="stat"><div class="ico" style="--bg:'+b+';--color:'+c+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg></div><p>'+label+'</p><strong>'+n+'</strong><small>'+sub+'</small></article>').join('')+'</div>'
+ if(!view)html+='<div class="pair"><article><div class="row pad"><h2>Submission map</h2><small>● Mapped submissions</small></div><div class="map" id="map"></div></article><article class="pad"><div class="row"><h2>Daily submissions</h2><small><i class="dash"></i> Target '+target+'</small></div>'+chart()+'</article></div>'
+ if(view===0||view===2){
+ const groups=new Map
+ for(const r of rows){if(!groups.has(r.person))groups.set(r.person,[]);groups.get(r.person).push(r)}
+ const team=[...groups].sort((a,b)=>b[1].length-a[1].length)
+ html+='<article><div class="row pad"><h2>Enumerator performance</h2>'+(view?'':'<button class="text" onclick="go(2)">View all →</button>')+'</div>'+table(['Enumerator','Submissions','GPS coverage','Avg. duration','Flagged',''],team.slice(0,view?Infinity:4).map(([name,rs])=>{
+ const n=rs.length,p=Math.round(100*rs.filter(gps).length/n),times=rs.map(r=>r.minutes).filter(t=>t!==''&&Number.isFinite(+t)&&+t>=0)
+ return [esc(name||'Unassigned'),n,'<progress max="100" value="'+p+'"></progress>'+p+'%',times.length?(times.reduce((a,v)=>a+Number(v),0)/times.length).toFixed(1)+' min':'—',rs.filter(flagged).length,name?'<button data-person="'+esc(name)+'">View records</button>':'']
+ }))+'</article>'
+ }else{
+ html+='<article><div class="pad row"><h2>'+count+(view===3?' records to check':' records')+'</h2><button onclick="csv()">Export CSV</button></div><p class="pad">Review flags include repeated IDs, shared GPS positions, missing fields and interviews under '+threshold+' minutes. Verify them with the field team.</p>'+table(['Record','Date','Area','Enumerator','Minutes','Latitude','Longitude','Checks'],rows.slice(page*25,page*25+25).map(r=>[...[r.id,r.date,r.area,r.person,r.minutes,r.lat,r.lon].map(v=>esc(v||'—')),'<span class="tag '+(flagged(r)?'warn':'')+'">'+(r.flags.join(' · ')||'No flags')+'</span>']))+'<div class="pad row"><button '+(!page?'disabled':'')+' onclick="page--;render()">Previous</button> Page '+(page+1)+' of '+Math.max(1,Math.ceil(count/25))+'<button '+((page+1)*25>=count?'disabled':'')+' onclick="page++;render()">Next</button></div></article>'
+ }
+ $('panel').innerHTML=html
+ document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{$('person').value=b.dataset.person;go(1)})
+ if(!view)drawMap()
+}
+function table(head,body){return '<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body.map(c=>'<tr>'+c.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(body.length?'':'<p class="pad">No matching records.</p>')}
+function chart(){
+ const days=unique(rows,'date').filter(Boolean).slice(-7),counts=days.map(d=>rows.filter(r=>r.date===d).length),max=Math.max(target,...counts)*1.16
+ return '<div class="chart">'+counts.map((n,i)=>'<button title="'+days[i]+' · View records" onclick="day=\''+days[i]+'\';go(1)" style="--h:'+n/max*100+'%"><span>'+n+'</span><small>'+days[i].slice(8)+' '+new Date(days[i]+'T12:00:00').toLocaleDateString('en-GB',{month:'short'})+'</small></button>').join('')+'<div class="line" style="--h:'+target/max*100+'%"></div></div><p>'+counts.filter(n=>n>=target).length+' of '+days.length+' latest survey days met the target.</p><small>Target applies to the current selection. Select a bar for details.</small>'
+}
+function drawMap(){
+ const map=$('map'),points=rows.filter(gps)
+ if(!points.length){map.innerHTML='<p class="pad">No usable GPS coordinates.</p>';return}
+ const w=map.clientWidth,h=w<480?240:310
+ const xs=points.map(r=>+r.lon),ys=points.map(r=>+r.lat)
+ let x=(Math.max(...xs)+Math.min(...xs))/2,y=(Math.max(...ys)+Math.min(...ys))/2
+ const local=points.every(r=>r.lon>=2&&r.lon<=15&&r.lat>=4&&r.lat<=14)
+ const s=zoom*Math.min((w-60)/Math.max(.2,Math.max(...xs)-Math.min(...xs)),(h-60)/Math.max(.2,Math.max(...ys)-Math.min(...ys)))
+ const X=a=>(a-x)*s+w/2,Y=b=>(y-b)*s+h/2
+ let base='<rect width="100%" height="100%" fill="#eaf1ef"/>'
+ if(local){
+ base+='<path fill="#c6e4ef" d="M0 '+Y(6)+'L'+X(2.8)+' '+Y(6.5)+' '+X(5.5)+' '+Y(6)+' '+X(6)+' '+Y(4.25)+' '+X(8.5)+' '+Y(4.8)+' '+X(9.7)+' '+Y(3.9)+' '+X(10)+' '+h+' H0Z"/>'
+ for(const poly of boundaries){
+ let d=''
+ for(let i=0;i<poly.length;i+=2)d+=(i?'L':'M')+X((poly.charCodeAt(i)-256)/100).toFixed(2)+' '+Y((poly.charCodeAt(i+1)-256)/100).toFixed(2)
+ base+='<path fill="#fcfcf6" stroke="#b5c9c3" stroke-width=".85" d="'+d+'Z"/>'
+ }
+ }
+ for(let i=-2;i<=2;i++){
+ const xx=x+i*w/5/s,yy=y+i*h/5/s
+ base+='<path d="M'+X(xx)+' 0v'+h+' M0 '+Y(yy)+'h'+w+'" stroke="#719393" opacity=".14" stroke-dasharray="3 4"/>'
+ if(!local)base+='<g fill="#597881" font-size="10"><text x="'+X(xx)+'" y="14">'+xx.toFixed(2)+'°</text><text x="4" y="'+Y(yy)+'">'+yy.toFixed(2)+'°</text></g>'
+ }
+ const groups=new Map
+ for(const r of points){
+ let k=r.area||r.point
+ if(!groups.has(k))groups.set(k,[])
+ groups.get(k).push(r)
+ }
+ const individual=groups.size===1||groups.size>50
+ const items=individual?points.map(r=>[r.id,[r]]):[...groups]
+ map.innerHTML='<svg role="group" aria-label="Submission locations">'+base+items.map(([a,list],i)=>{
+ const tx=X(list.reduce((n,r)=>n+Number(r.lon),0)/list.length),ty=Y(list.reduce((n,r)=>n+Number(r.lat),0)/list.length)
+ const radius=individual?5:w<480?10:14
+ return '<g class="dot" tabindex="0" role="button" aria-label="'+esc(a)+' '+list.length+' records" data-i="'+i+'" transform="translate('+tx+' '+ty+')"><title>'+esc(a)+' · '+list.length+' mapped</title><circle r="'+(radius+5)+'" fill="#00796f" opacity=".14"/><circle r="'+radius+'" fill="'+(individual&&flagged(list[0])?'#be6509':'#00786e')+'" stroke="white" stroke-width="2"/>'+(individual?'':'<text y="4" text-anchor="middle" font-size="11" fill="white" font-weight="700">'+list.length+'</text>'+(w>480?'<text x="'+(a==='Lagos'?-40:0)+'" y="-19" text-anchor="middle" font-size="11" stroke="white" stroke-width="3" paint-order="stroke" font-weight="600" fill="#36575e">'+esc(a)+'</text>':''))+'</g>'
+ }).join('')+'</svg><div class="controls"><button aria-label="Zoom in" onclick="zoom=Math.min(8,zoom*1.4);drawMap()">+</button><button aria-label="Fit map" onclick="zoom=1;drawMap()">⌂</button></div><span class="source">'+(local?'Nigeria · Natural Earth, simplified':'Coordinates · WGS84')+'</span>'
+ map.querySelectorAll('.dot').forEach(el=>{
+ const [a,list]=items[el.dataset.i],r=list[0]
+ el.onclick=()=>{if(!individual&&r.area){$('area').value=a;go(0)}else show('Submission details','<p>'+[r.id,r.person,r.date,r.area,r.lat,r.lon].map(esc).join(' · ')+'</p><p>'+esc(r.flags.join(', ')||'No flags')+'</p>')}
+ el.onkeydown=e=>{if(e.key==='Enter')el.onclick()}
+ })
+}
+window.onresize=()=>{if(!view)drawMap()}
+function show(title,html){$('modalTitle').textContent=title;$('content').innerHTML=html;$('modal').showModal()}
+function parse(text){
+ const src=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
+ let quoted=false,row=[],v='',out=[]
+ for(let i=0;i<=src.length;i++){
+ const c=src[i]??'\n'
+ if(c==='"'){if(quoted&&src[i+1]==='"'){v+='"';i++}else quoted=!quoted}
+ else if(!quoted&&(c===','||c==='\n')){
+ row.push(v.trim());v=''
+ if(c==='\n'){if(row.some(Boolean))out.push(row);row=[]}
+ }else v+=c
+ }
+ if(quoted||out.length<2||out.length>5001||out.some(r=>r.length!==out[0].length))throw Error('Use a comma-separated header and 1–5,000 complete rows of the same width.')
+ return out
+}
+const fields=['id','date','area','person','lat','lon','minutes']
+function convert(text){
+ const [header,...data]=parse(text),names=header.map(h=>h.toLowerCase().replace(/[^a-z0-9]/g,''))
+ const indexes=[/^(id|uuid|key|instanceid|submissionid)$/, /^(date|start|submissiontime|submissiondate|starttime)$/, /^(area|state|district|lga|region)$/, /^(person|enumerator|enumeratorname|submittedby|username)$/, /^(?:.*gps|.*location|.*geopoint)?lat(itude)?$/, /(lon|lng|longitude)$/, /^(minutes|durationminutes|duration|durationsec|durationseconds)$/].map(re=>names.findIndex(h=>re.test(h)))
+ if(indexes.includes(-1))throw Error('Missing columns: '+fields.filter((k,i)=>indexes[i]<0).join(', ')+'. Rename your headers to match the template.')
+ return data.map((a,i)=>{
+ const r=Object.fromEntries(fields.map((f,k)=>[f,a[indexes[k]]]))
+ r.date=r.date.slice(0,10)
+ if(r.date&&(!/^\d{4}-\d\d-\d\d$/.test(r.date)||isNaN(Date.parse(r.date))||new Date(r.date).toISOString().slice(0,10)!==r.date))throw Error('Use YYYY-MM-DD dates. Check record '+(i+1)+'.')
+ if(r.minutes&&!names[indexes[6]].includes('minutes'))r.minutes=String(Number(r.minutes)/60)
+ return r
+ })
+}
+function csv(data=rows,template=false){
+ const lines=[template?fields:[...fields,'flags'],...data.map(r=>[...fields.map(k=>r[k]),...(template?[]:[r.flags.join(' | ')])])]
+ const text=lines.map(row=>row.map(s=>'"'+String(s).replace(/^[=+@\-\t\r]/,c=>Number.isFinite(Number(s))?c:"'"+c).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=template?'field-template.csv':'field-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$('openImport').onclick=()=>{
+ show('Import submissions','<p>Use a CSV export from KoboToolbox or SurveyCTO. Files stay in this tab. Import replaces your current session.</p><p>Include id, date (YYYY-MM-DD), area, person, lat, lon and minutes. A duration column is read in seconds. Only these fields are retained.</p><button onclick="csv(demo.slice(0,3),true)">Download sample CSV</button><form id="upload"><label>CSV file · up to 5 MB and 5,000 records<input required type="file" id="file" accept=".csv"></label><label>Daily target<input type="number" id="target" min="1" max="5000" required value="50"></label><label>Flag interviews shorter than (minutes)<input type="number" id="threshold" min="0" required value="5"></label><p role="alert" id="err"></p><button class="primary">Import and analyse</button></form>')
+ $('upload').onsubmit=async e=>{
+ e.preventDefault()
+ try{const f=$('file').files[0];if(f.size>5000000)throw Error('File exceeds 5 MB.')
+ const data=convert(await f.text());load(data,f.name,+$('target').value,+$('threshold').value);$('modal').close()}
+ catch(err){$('err').textContent=err.message}
+ }
+}
+$('report').onclick=()=>show('Field report','<p>'+esc(title)+' · '+rows.length+' selected records · '+rows.filter(flagged).length+' flagged.</p><p>Print the current view or export the selected records, including coordinates and quality flags. Check sensitive fields before sharing.</p><div class="row"><button onclick="csv()">Download CSV</button><button class="primary" onclick="$(\'modal\').close();window.print()">Print / Save PDF</button></div>')
+$('reset').click()
+</script></body></html>
